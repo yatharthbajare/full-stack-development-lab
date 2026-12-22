@@ -17,5 +17,7 @@ Fr. Conceicao Rodrigues College of Engineering, Mumbai
 | 6 | [SQL and NoSQL](Experiment-6-SQL-and-NoSQL) | Node.js, MongoDB, Mongoose |
 | 7 | [API Development and Documentation](Experiment-7-API-Development-and-Documentation) | Node.js, Express.js |
 | 8 | [Identity Access Management](Experiment-8-Identity-Access-Management) | Python 3, Flask, Werkzeug |
+| 9 | [Spring Core and Spring Boot](Experiment-9-Spring-Core-and-Spring-Boot) | Java 17, Spring Boot, Maven |
+| 10 | [Git and Version Control](Experiment-10-Git-and-Version-Control) | Git, GitHub |
 
-Each folder has its own README with the steps to run it and the output screenshots.
+Each folder has its own README with the steps to run it.
