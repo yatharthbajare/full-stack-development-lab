@@ -1,0 +1,13 @@
+{
+  "name": "group-chat",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "Yatharth Bajare",
+  "license": "ISC",
+  "dependencies": {
+    "mongoose": "^9.13.6"
+  }
+}
