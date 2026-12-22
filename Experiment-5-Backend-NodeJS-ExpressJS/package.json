@@ -1,0 +1,13 @@
+{
+  "name": "support-api",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Yatharth Bajare",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

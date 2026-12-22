@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Support Tickets</title>
+<style>
+body{font-family:"Helvetica Neue",Arial,sans-serif;background:#fff;color:#111;margin:0}
+.box{max-width:680px;margin:48px auto;padding:0 20px}
+header{padding-bottom:14px;border-bottom:2px solid #111}
+header h1{margin:0;font-size:15px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+form{display:flex;gap:12px;padding:22px 0 8px;flex-wrap:wrap}
+input{flex:1;min-width:140px;padding:8px 2px;border:0;border-bottom:1px solid #111;outline:none;font-size:14px;background:transparent}
+button{padding:8px 14px;border:1px solid #111;background:#fff;color:#111;cursor:pointer;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+button:hover{background:#111;color:#fff}
+#msg{min-height:20px;font-size:13px;padding:6px 0 14px}.err{color:#b00020}.good{color:#555}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#888;text-align:left;font-weight:600;padding:8px 0;border-bottom:1px solid #111}
+td{padding:14px 0;border-bottom:1px solid #e5e5e5;font-size:14px}
+.Open::before,.Resolved::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;border:1px solid #111}
+.Resolved::before{background:#111}
+</style></head><body><div class="box">
+<header><h1>Support Tickets</h1></header>
+<form id="f"><input id="customer" placeholder="Customer name"><input id="issue" placeholder="Issue description"><button>Add</button></form>
+<div id="msg"></div>
+<table><thead><tr><th>ID</th><th>Customer</th><th>Issue</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<script>
+const msg=(t,c)=>{const m=document.getElementById("msg");m.textContent=t;m.className=c};
+async function load(){
+  const r=await fetch("/api/tickets");const data=await r.json();
+  document.getElementById("rows").innerHTML=data.map(t=>`<tr><td>${t.id}</td><td>${t.customer}</td><td>${t.issue}</td><td><span class="${t.status}">${t.status}</span></td><td>
+  <button class="ok" onclick="resolveT(${t.id})">Resolve</button> <button class="del" onclick="delT(${t.id})">Delete</button></td></tr>`).join("");
+}
+document.getElementById("f").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const r=await fetch("/api/tickets",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({customer:customer.value,issue:issue.value})});
+  const d=await r.json();
+  if(r.ok){msg(`Ticket #${d.id} created (HTTP ${r.status})`,"good");customer.value="";issue.value="";}
+  else msg(`Error ${r.status}: ${d.message}`,"err");
+  load();
+});
+async function resolveT(id){const r=await fetch("/api/tickets/"+id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"Resolved"})});
+  msg(`Ticket #${id} updated (HTTP ${r.status})`,"good");load();}
+async function delT(id){const r=await fetch("/api/tickets/"+id,{method:"DELETE"});msg(`Ticket #${id} deleted (HTTP ${r.status})`,"good");load();}
+load();
+</script></body></html>
