@@ -1,0 +1,4 @@
+input { padding: 8px; width: 220px; border: 1px solid #999; border-radius: 4px; }
+button { padding: 8px 16px; margin-left: 6px; background: #1a4d8f; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.result { margin-top: 16px; padding: 12px; background: #e8f4fd; border-left: 4px solid #1a4d8f; }
+.error { color: #c0392b; }
