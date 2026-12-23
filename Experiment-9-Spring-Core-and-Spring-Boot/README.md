@@ -2,7 +2,7 @@
 
 A REST API for products built with Spring Boot and Spring MVC. Products are kept in memory.
 
-**Technologies:** Java 17, Spring Boot, Maven
+**Technologies:** Java 17 or later, Spring Boot 4.2.0, Maven
 
 ## Files
 
@@ -43,3 +43,25 @@ curl -i -X POST -H "Content-Type: application/json" -d '{"id":3,"name":"Mouse","
 ```
 
 The third request is not valid JSON, so the API returns 400 Bad Request.
+
+## Output
+
+**Starting the application**
+
+![Starting the application](screenshots/image1.png)
+
+**GET all products**
+
+![GET all products](screenshots/image2.png)
+
+**GET one product by id**
+
+![GET one product by id](screenshots/image3.png)
+
+**Invalid request**
+
+![Invalid request](screenshots/image4.png)
+
+**POST a new product**
+
+![POST a new product](screenshots/image5.png)
