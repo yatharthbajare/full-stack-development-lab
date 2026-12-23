@@ -4,29 +4,34 @@ A sample web project used to practise commits, branches, merges and pushing to a
 
 **Technologies:** Git, GitHub
 
-**Demo repository:** https://github.com/yatharthbajare/fsd-git-demo
+The branches and merges were done in this repository, using the sample website in [`website`](website).
 
-## Branches in the demo repository
+## Files
+
+| File | Purpose |
+|---|---|
+| `website/` | Sample website: start, home and contact pages |
+| `commands.sh` | List of the Git commands used |
+
+## Branches
 
 | Branch | Purpose |
 |---|---|
 | `main` | Final merged project |
-| `feature-home` | Adds the home page (fast-forward merge) |
-| `feature-contact` | Adds the contact page (merged with `--no-ff`, which creates a merge commit) |
+| [`feature-home`](https://github.com/yatharthbajare/full-stack-development-lab/tree/feature-home/Experiment-10-Git-and-Version-Control/website) | Adds the home page (fast-forward merge) |
+| [`feature-contact`](https://github.com/yatharthbajare/full-stack-development-lab/tree/feature-contact/Experiment-10-Git-and-Version-Control/website) | Adds the contact page (merged with `--no-ff`, which creates a merge commit) |
 
-## Commands
-
-The full list is in [`commands.sh`](commands.sh). It is a record of the steps; the HTML files were created between the commands.
+`commands.sh` is a record of the steps; the HTML files were created between the commands.
 
 ## Output
 
-**Creating the repository**
+**Git version and remote repository**
 
-![Creating the repository](screenshots/1_create_repository.png)
+![Git version and remote repository](screenshots/1_git_version_and_remote.png)
 
 **Status, staging and first commit**
 
-![Status, staging and first commit](screenshots/2_initial_commit.png)
+![Status, staging and first commit](screenshots/2_first_commit.png)
 
 **Feature branch**
 

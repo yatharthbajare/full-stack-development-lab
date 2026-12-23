@@ -1,17 +1,19 @@
 # Check the Git version
 git --version
 
-# Create project
-mkdir fsd-git-demo
-cd fsd-git-demo
-
-# Initialize repository
+# Create project and initialize repository
+mkdir full-stack-development-lab
+cd full-stack-development-lab
 git init -b main
 
-# Create index.html and style.css, then stage and commit
+# Connect remote
+git remote add origin https://github.com/yatharthbajare/full-stack-development-lab.git
+
+# Create index.html and style.css in this folder, then stage and commit
+cd Experiment-10-Git-and-Version-Control/website
 git status
 git add .
-git commit -m "Initial commit"
+git commit -m "Add sample website for Experiment 10"
 
 # Create a feature branch, add home.html and commit
 git checkout -b feature-home
@@ -31,12 +33,9 @@ git commit -m "Add contact page"
 git checkout main
 git merge --no-ff feature-contact -m "Merge branch feature-contact"
 
-# Connect remote and push
-git remote add origin https://github.com/yatharthbajare/fsd-git-demo.git
-git push -u origin main
-git push origin feature-home feature-contact
+# Push to the remote
+git push origin main feature-home feature-contact
 
 # View history
-git log --oneline --graph --all
+git log --oneline --graph
 git status
-git remote -v
