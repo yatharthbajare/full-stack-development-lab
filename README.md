@@ -2,10 +2,6 @@
 
 Course code: SBL21CE01
 
-Fr. Conceicao Rodrigues College of Engineering, Mumbai
-
-**Name:** Yatharth Bajare  
-**Roll No.:** ME 283
 
 | No. | Experiment | Technologies |
 |---|---|---|
